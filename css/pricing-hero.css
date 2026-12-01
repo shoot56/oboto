@@ -1,0 +1,45 @@
+.pricing-hero {
+	padding: 96px 0 56px;
+	text-align: center;
+}
+
+.pricing-hero.is-style-has-overlay::before {
+	width: 100%;
+	max-width: 1288px;
+	height: 540px;
+	max-height: none;
+	z-index: -1;
+}
+
+.pricing-hero__title {
+	margin: 0;
+	color: var(--pricing-heading);
+	font-size: clamp(36px, 5vw, 56px);
+	font-weight: 700;
+	line-height: 1.1;
+	overflow-wrap: anywhere;
+}
+
+.pricing-hero__text {
+	max-width: 680px;
+	margin: 0 auto;
+	color: var(--pricing-muted);
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+.pricing-hero .pricing-pill + .pricing-hero__title,
+.pricing-hero .pricing-pill + .pricing-hero__text,
+.pricing-hero__title + .pricing-hero__text {
+	margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+	.pricing-hero {
+		padding: 64px 0 40px;
+	}
+
+	.pricing-hero__text {
+		font-size: 16px;
+	}
+}

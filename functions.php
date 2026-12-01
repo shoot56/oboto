@@ -151,6 +151,11 @@ require get_template_directory() . '/inc/disable-comments.php';
  */
 require get_template_directory() . '/inc/events-noindex.php';
 
+/**
+ * Pricing blocks shared assets and helpers.
+ */
+require get_template_directory() . '/inc/pricing.php';
+
 
 /**
  * Enqueue theme scripts and styles.

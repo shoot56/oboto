@@ -1,0 +1,28 @@
+{
+  "name": "oboto/pricing-hero",
+  "title": "Pricing Hero",
+  "description": "Pricing page hero with an eyebrow, title, text and the blue glow background.",
+  "category": "obot_landing",
+  "icon": "money-alt",
+  "keywords": ["pricing", "hero", "plans"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "block-render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "style": ["pricing-hero"]
+}
