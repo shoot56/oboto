@@ -1,0 +1,23 @@
+{
+  "name": "oboto/glossary-page",
+  "title": "Glossary Term Page",
+  "description": "Full layout of a single glossary term page: definition, explainer sections with diagrams, Learning Center and blog posts, related terms and calls to action.",
+  "category": "theme_block_category",
+  "icon": "book",
+  "keywords": ["glossary", "term", "definition"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "block-render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "multiple": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "style": ["glossary-page"]
+}
