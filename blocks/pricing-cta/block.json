@@ -1,0 +1,28 @@
+{
+  "name": "oboto/pricing-cta",
+  "title": "Pricing CTA",
+  "description": "Call-to-action box with a title, text and two buttons.",
+  "category": "obot_landing",
+  "icon": "megaphone",
+  "keywords": ["pricing", "cta", "call to action", "trial"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "block-render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "style": ["pricing-cta"]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "oboto/pricing-calculator",
+  "title": "Pricing Calculator",
+  "description": "Add-on price cards with an interactive monthly cost estimator.",
+  "category": "obot_landing",
+  "icon": "calculator",
+  "keywords": ["pricing", "calculator", "estimate", "add-ons"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "block-render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "style": ["pricing-calculator"],
+  "viewScript": ["pricing-calculator-script"]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "oboto/pricing-plans",
+  "title": "Pricing Plans",
+  "description": "Pricing plan cards with prices, buttons and feature lists.",
+  "category": "obot_landing",
+  "icon": "columns",
+  "keywords": ["pricing", "plans", "editions", "cards"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "block-render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "style": ["pricing-plans"]
+}

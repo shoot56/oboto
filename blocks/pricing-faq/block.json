@@ -1,0 +1,28 @@
+{
+  "name": "oboto/pricing-faq",
+  "title": "Pricing FAQ",
+  "description": "Frequently asked questions accordion with a footer link.",
+  "category": "obot_landing",
+  "icon": "editor-help",
+  "keywords": ["pricing", "faq", "questions", "accordion"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "block-render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "style": ["pricing-faq"]
+}

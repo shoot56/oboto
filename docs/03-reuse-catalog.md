@@ -26,6 +26,9 @@ This file is a catalog of **existing reusable building blocks** in this theme. P
 - **`inc/class-alison-contact-forms.php`**
   - **When to use**: Enforcing corporate email-only submissions on Contact Form 7 forms.
   - **Provides**: `Alison_Contact_Forms_Handler` (blocked domains list + typo detection with Levenshtein).
+- **`inc/pricing.php`**
+  - **When to use**: Building or extending the `oboto/pricing-*` blocks.
+  - **Provides**: The shared `pricing-base` stylesheet (tokens, green/blue/purple `pricing-theme--*` classes, pill, buttons, check list), `oboto_pricing_add_block_style()` to register a block stylesheet that depends on it, and small helpers for text, links, numbers, the check icon, the centered section header and the editor placeholder.
 
 ## Theme settings (ACF options)
 
@@ -98,6 +101,9 @@ This file is a catalog of **existing reusable building blocks** in this theme. P
 - **`oboto/obot-editions`** — Obot Editions block.
   - **When to use**: Product or landing pages that need a three-card editions or deployment comparison section.
   - **Note**: Includes ACF fields for the section eyebrow and title, plus exactly three cards with an accent color, eyebrow, title, text, check/cross option rows, and a CTA link. The second card is hardcoded as Recommended and receives the highlighted treatment.
+- **Pricing blocks** (`/pricing` page) — `oboto/pricing-hero`, `oboto/pricing-plans`, `oboto/pricing-compare`, `oboto/pricing-calculator`, `oboto/pricing-faq`, `oboto/pricing-cta`.
+  - **When to use**: The pricing page and any page that needs plan cards, an edition comparison table, the Obot Cloud cost estimator, an FAQ accordion or a closing trial CTA.
+  - **Note**: Every section is a separate ACF block with no default field values; an empty field is not rendered. The hero reuses the global `is-style-has-overlay` glow. Plan cards, comparison columns and their buttons take a green/blue/purple color. Plan card rows (labels, price, buttons, features) line up across cards via CSS subgrid. The calculator recalculates the total and resource rows in `blocks/pricing-calculator/view-script.js`; each resource value is base + per added user × added users + per compute unit × compute units, and values of 0 are hidden. The plan link to the calculator uses the calculator block anchor (`#cloud-addons` on the pricing page).
 - **`oboto/how-obot-works`** — How Obot Works block.
   - **When to use**: The homepage walkthrough that presents product steps as an autoplaying, manually navigable carousel.
   - **Note**: Includes ACF fields for the section introduction and repeatable steps with a short name, title, text, bottom-line text, browser address-bar text, and image, looping MP4/WebM video, or sandboxed custom HTML media. HTML supports automatic height and a fixed aspect-ratio mode. Image steps support selectable motion effects that default to static; video steps keep the browser frame static, pause off-screen, and respect reduced-motion preferences.
