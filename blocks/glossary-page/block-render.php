@@ -180,6 +180,38 @@ $icon_pen    = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 $icon_check  = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>';
 $icon_arrow  = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"></path></svg>';
 $icon_github = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>';
+
+$render_toc = function ( $modifier ) use ( $toc ) {
+	if ( empty( $toc ) ) {
+		return;
+	}
+	?>
+	<nav class="glossary-page__box <?php echo esc_attr( $modifier ); ?>" aria-label="<?php esc_attr_e( 'On this page', 'oboto' ); ?>">
+		<p class="glossary-page__box-title"><?php esc_html_e( 'On this page', 'oboto' ); ?></p>
+		<div class="glossary-page__toc">
+			<?php foreach ( $toc as $toc_id => $toc_label ) : ?>
+				<a href="#<?php echo esc_attr( $toc_id ); ?>"><?php echo esc_html( $toc_label ); ?></a>
+			<?php endforeach; ?>
+		</div>
+	</nav>
+	<?php
+};
+
+$render_side_cta = function ( $modifier ) use ( $side_cta_text, $side_cta_link ) {
+	if ( '' === $side_cta_text && ! $side_cta_link ) {
+		return;
+	}
+	?>
+	<div class="glossary-page__box glossary-page__box--accent <?php echo esc_attr( $modifier ); ?>">
+		<?php if ( '' !== $side_cta_text ) : ?>
+			<p class="glossary-page__side-text"><?php echo esc_html( $side_cta_text ); ?></p>
+		<?php endif; ?>
+		<?php if ( $side_cta_link ) : ?>
+			<a class="glossary-page__side-button" href="<?php echo esc_url( $side_cta_link['url'] ); ?>"<?php echo $side_cta_link['target']; ?>><?php echo esc_html( $side_cta_link['title'] ); ?></a>
+		<?php endif; ?>
+	</div>
+	<?php
+};
 ?>
 
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'glossary-page' ) ); ?>>
@@ -211,6 +243,8 @@ $icon_github = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 				</div>
 			<?php endif; ?>
 
+			<?php $render_toc( 'glossary-page__inline glossary-page__inline--toc' ); ?>
+
 			<?php foreach ( $sections as $section ) : ?>
 				<section class="glossary-page__section" id="<?php echo esc_attr( $section['id'] ); ?>">
 					<?php if ( '' !== $section['heading'] ) : ?>
@@ -226,6 +260,8 @@ $icon_github = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 					<?php endif; ?>
 				</section>
 			<?php endforeach; ?>
+
+			<?php $render_side_cta( 'glossary-page__inline glossary-page__inline--cta' ); ?>
 
 			<?php if ( ! empty( $lc_posts ) ) : ?>
 				<section class="glossary-page__learn" id="<?php echo esc_attr( $lc_id ); ?>">
@@ -318,16 +354,7 @@ $icon_github = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 		</article>
 
 		<aside class="glossary-page__aside" aria-label="<?php esc_attr_e( 'Related', 'oboto' ); ?>">
-			<?php if ( ! empty( $toc ) ) : ?>
-				<nav class="glossary-page__box" aria-label="<?php esc_attr_e( 'On this page', 'oboto' ); ?>">
-					<p class="glossary-page__box-title"><?php esc_html_e( 'On this page', 'oboto' ); ?></p>
-					<div class="glossary-page__toc">
-						<?php foreach ( $toc as $toc_id => $toc_label ) : ?>
-							<a href="#<?php echo esc_attr( $toc_id ); ?>"><?php echo esc_html( $toc_label ); ?></a>
-						<?php endforeach; ?>
-					</div>
-				</nav>
-			<?php endif; ?>
+			<?php $render_toc( 'glossary-page__side-only' ); ?>
 
 			<?php if ( ! empty( $related ) ) : ?>
 				<div class="glossary-page__box">
@@ -340,16 +367,7 @@ $icon_github = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 				</div>
 			<?php endif; ?>
 
-			<?php if ( '' !== $side_cta_text || $side_cta_link ) : ?>
-				<div class="glossary-page__box glossary-page__box--accent">
-					<?php if ( '' !== $side_cta_text ) : ?>
-						<p class="glossary-page__side-text"><?php echo esc_html( $side_cta_text ); ?></p>
-					<?php endif; ?>
-					<?php if ( $side_cta_link ) : ?>
-						<a class="glossary-page__side-button" href="<?php echo esc_url( $side_cta_link['url'] ); ?>"<?php echo $side_cta_link['target']; ?>><?php echo esc_html( $side_cta_link['title'] ); ?></a>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
+			<?php $render_side_cta( 'glossary-page__side-only' ); ?>
 
 			<?php if ( $glossary ) : ?>
 				<a class="glossary-page__back" href="<?php echo esc_url( $glossary_url ); ?>"><?php esc_html_e( '← Back to the full glossary', 'oboto' ); ?></a>

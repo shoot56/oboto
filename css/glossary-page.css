@@ -570,6 +570,36 @@
   color: var(--glossary-page-accent-hover);
 }
 
+.glossary-page__inline {
+  display: none;
+}
+
+@media only screen and (max-width: 1024px) {
+  .glossary-page__layout {
+    display: block;
+  }
+
+  .glossary-page__aside {
+    margin-top: 56px;
+  }
+
+  .glossary-page__side-only {
+    display: none;
+  }
+
+  .glossary-page__inline {
+    display: block;
+  }
+
+  .glossary-page__inline--toc {
+    margin-top: 32px;
+  }
+
+  .glossary-page__inline--cta {
+    margin-top: 56px;
+  }
+}
+
 @media only screen and (max-width: 991px) {
   .glossary-page__posts {
     grid-template-columns: minmax(0, 1fr);
